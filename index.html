@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1e1b4b">
+  <meta name="description" content="SIPADU-WK — Sistem Pengaduan Terpadu dan Whistleblowing System (WBS) Inspektorat Daerah Kabupaten Way Kanan">
+  <title>SIPADU-WK | Sistem Pengaduan Terpadu Inspektorat Daerah Kabupaten Way Kanan</title>
+  <link rel="icon" type="image/png" href="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Lambang_Kabupaten_Way_Kanan.png/240px-Lambang_Kabupaten_Way_Kanan.png">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #0f172a;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    #loader {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1e1b4b 0%, #0f766e 100%);
+      color: #ffffff;
+      z-index: 50;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+      text-align: center;
+      padding: 24px;
+    }
+    #loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .spinner {
+      width: 44px;
+      height: 44px;
+      border: 4px solid rgba(255, 255, 255, 0.25);
+      border-top-color: #fbbf24;
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+      margin-bottom: 16px;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .loader-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      margin-bottom: 6px;
+    }
+    .loader-sub {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      max-width: 420px;
+      line-height: 1.4;
+    }
+    #app-frame {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Layar Memuat Awal -->
+  <div id="loader">
+    <div class="spinner"></div>
+    <div class="loader-title">SIPADU-WK — Inspektorat Daerah Kabupaten Way Kanan</div>
+    <div class="loader-sub">Memuat Sistem Pengaduan Terpadu &amp; Whistleblowing System (WBS)...</div>
+  </div>
+
+  <!-- GANTI URL DI BAWAH INI DENGAN URL DEPLOYMENT /exec GOOGLE APPS SCRIPT ANDA -->
+  <iframe
+    id="app-frame"
+    src="https://script.google.com/macros/s/AKfycbwFTmsa5vLcQWnER72AHu-dIfzaq6GJbpkI1NTPjKghVDS3yXRYJWg1-1MKQOzvj7osig/exec"
+    title="SIPADU-WK Inspektorat Daerah Kabupaten Way Kanan"
+    allow="camera; microphone; geolocation; clipboard-read; clipboard-write"
+    allowfullscreen
+    onload="document.getElementById('loader').classList.add('hidden')">
+  </iframe>
+
+  <script>
+    // Cadangan otomatis menutup layar memuat setelah 4 detik jika koneksi lambat
+    setTimeout(function () {
+      var loader = document.getElementById('loader');
+      if (loader) loader.classList.add('hidden');
+    }, 4000);
+  </script>
+
+</body>
+</html>
